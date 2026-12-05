@@ -1,0 +1,39 @@
+# vim: set ft=gitconfig :
+
+# Global gitconfig
+
+[core]
+    autocrlf = false
+
+[apply]
+    whitespace = fix
+
+[branch]
+    sort = -committerdate
+
+[color "branch"]
+    current = green
+    local = white
+    remote = yellow
+
+[commit]
+    gpgsign = true
+    template = ~/.config/git/commit.template
+
+[help]
+    autocorrect = 1
+
+[merge]
+    log = true
+
+[url "https://github.com"]
+    insteadOf = "gh-h:"
+
+[url "git@github.com"]
+    insteadOf = "gh-s:"
+
+[include]
+    path = ~/.config/git/config_local
+
+[init]
+	defaultBranch = main
