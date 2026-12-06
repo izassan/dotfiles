@@ -1,6 +1,6 @@
 " Define Vim Confiugration Directory
 let g:vim_config_dir = 
-            \ has("win32") ? expand("$HOME/vimfiles") : expand("$XDG_CONFIG_HOME/vim")        
+            \ has("win32") ? expand("$HOME/vimfiles") : expand("$HOME/.vim")        
 
 
 " Load Local Before Configuration
