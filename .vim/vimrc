@@ -9,6 +9,8 @@ if filereadable(s:local_vimrc_before)
     execute printf("%s %s", "source", s:local_vimrc_before)
 endif
 
+" Initilize
+runtime! init.vim
 
 " General
 set number
@@ -29,6 +31,10 @@ else
     set shell=zsh
 endif
 
+" Colorscheme
+set t_Co=256
+set background=dark
+colorscheme iceberg
 
 " Indent
 set tabstop=4
@@ -69,19 +75,6 @@ if has("gui_running")
     set guioptions-=m
     set guioptions+=a
     set guioptions+=R
-endif
-
-
-" Plugin Manager Bootstrap
-let s:vimplug_path = expand(g:vim_config_dir . "/autoload/plug.vim")
-
-if !filereadable(s:vimplug_path)
-    let s:curl = has("win32") ? "curl.exe" : "curl"
-    let s:vimplug_url = "https://raw.githubusercontent.com" . 
-                \ "/junegunn/vim-plug/master/plug.vim"
-    let s:install_vimplug_command = 
-                \ printf("%s -flo %s --create-dirs %s", s:curl, s:vimplug_path, s:vimplug_url)
-    let s:resp = system(s:install_vimplug_command)
 endif
 
 " Plugin List
