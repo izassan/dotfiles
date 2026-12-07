@@ -1,0 +1,5 @@
+.netrwhist
+plugged
+autoload/plug.vim
+colors/iceberg.vim
+vimrc_local*
