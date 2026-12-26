@@ -71,10 +71,7 @@ set display=lastline
 
 " GVim
 if has("gui_running")
-    set guioptions-=T
-    set guioptions-=m
-    set guioptions+=a
-    set guioptions+=R
+    set guioptions=MaAi!
 endif
 
 " Plugin List
