@@ -15,7 +15,7 @@ nnoremap sk <C-w>k
 nnoremap sh <C-w>h
 nnoremap sl <C-w>l
 nnoremap <C-h> :nohlsearch<CR>
-nnoremap <C-c> :CopyFileContent<CR>
+nnoremap <C-c> :ClipCopyBufferAll<CR>
 nnoremap <C-,> A,<ESC>0
 nnoremap <C-x> $x0
 nnoremap <Leader>e :e .<CR>
@@ -32,3 +32,11 @@ nmap <Leader>l [LSP]
 nnoremap [LSP]r :LspRename<CR>
 nnoremap [LSP]a :LspCodeAction<CR>
 nnoremap [LSP]d :LspDocumentDiagnostics<CR>
+
+
+" Memo
+noremap [Memo] <Nop>
+nmap <Leader>m [Memo]
+
+nnoremap [Memo]c :CreateMemo<CR>
+nnoremap [Memo]o :OpenMemo<CR>
