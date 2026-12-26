@@ -21,6 +21,25 @@ Set-PSReadLineKeyHandler -Key Ctrl+z -ScriptBlock {
     [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
 }
 
+
+Set-PSReadLineKeyHandler -Key Ctrl+s -ScriptBlock {
+    $hosts = Get-Content "$HOME\.ssh\config" |
+        Where-Object { $_ -match '^\s*Host\s+' } |
+        ForEach-Object {
+            ($_ -replace '^\s*Host\s+', '').Split(' ')
+        } |
+        Where-Object { $_ -notmatch '[*?!]' } |
+        Sort-Object -Unique
+
+    $selected = $hosts | fzf
+
+    if ($selected) {
+        [Microsoft.PowerShell.PSConsoleReadLine]::DeleteLine()
+        [Microsoft.PowerShell.PSConsoleReadLine]::Insert("ssh $selected")
+        [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
+    }
+}
+
 # Fix for Backspace on Vim Terminal
 Set-PSReadLineKeyHandler -Key Ctrl+Backspace -Function BackwardDeleteChar
 Set-PSReadLineKeyHandler -Key Alt+Backspace -Function BackwardKillWord
