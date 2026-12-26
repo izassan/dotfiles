@@ -16,7 +16,7 @@ Set-Alias -Force gl  Invoke-GitLogOneLine
 Set-Alias -Force gc  Invoke-GitCommit
 Set-Alias -Force gd  Invoke-GitDiff
 Set-Alias -Force gdc Invoke-GitDiffCached
-Set-Alias -Force gs  Invoke-GitSwitch
+Set-Alias -Force gs  Switch-GitBranch
 Set-Alias -Force gsc Invoke-GitSwitchCreate
 Set-Alias -Force gb  Invoke-GitBranch
 Set-Alias -Force gba Invoke-GitBranchAll
