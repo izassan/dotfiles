@@ -1,9 +1,4 @@
-augroup memo_filetype
-    autocmd BufNewFile,BufRead *.memo setfiletype memo
-    autocmd BufNewFile,BufRead *.memo runtime! syntax/markdown.vim
-augroup END
-
-function! CreateMemo()
+function! memo#create()
     let l:memo_dir = expand("$HOME/.memo")
     let l:memo_fname = input("filename: ")
     if l:memo_fname == ""
@@ -15,16 +10,7 @@ function! CreateMemo()
     endif
     execute "split " . l:memo_path
 endfunction
-command! -nargs=0 CreateMemo :call CreateMemo()
 
-function! OpenMemo()
+function! memo#open()
     call fzf#run({'source': split(globpath(expand("$HOME/.memo"), "*.memo")), 'sink': 'split'})
 endfunction
-command! -nargs=0 OpenMemo :call OpenMemo()
-
-" Memo
-noremap [Memo] <Nop>
-nmap <Leader>m [Memo]
-
-nnoremap [Memo]c :CreateMemo<CR>
-nnoremap [Memo]o :OpenMemo<CR>

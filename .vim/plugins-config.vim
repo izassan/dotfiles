@@ -1,3 +1,6 @@
+" iceberg.vim
+colorscheme iceberg
+
 " lightline.vim
 let g:lightline = {
 \   'colorscheme': 'wombat',
