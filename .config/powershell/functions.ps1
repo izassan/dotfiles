@@ -22,6 +22,26 @@ function New-EmptyFile(){
     Write-Output "" | Out-File -Path $Path 
 }
 
+function Switch-GitBranch(){
+    if(-Not(Get-Command -ea SilentlyContinue fzf)){
+        Write-Host "not found fzf command."
+        return
+    }
+    if(-Not(Get-Command -ea SilentlyContinue fzf)){
+        Write-Host "not found fzf command."
+        return
+    }
+    $branches = git branch |
+        ForEach-Object {
+            $_ -replace '[\* +]', ''
+        } | Sort-Object -Unique
+
+    $selected = $branches | fzf
+    if ($selected) {
+        git switch $selected
+    }
+}
+
 # for aliases
 function Invoke-GitStatus(){ git status $Args }
 function Invoke-GitAdd(){ git add $Args }
