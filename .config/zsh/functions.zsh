@@ -10,3 +10,4 @@ function change_repository(){
     fi
     cd $(ghq list --full-path | fzf)
 }
+zle -N change_repository change_repository
