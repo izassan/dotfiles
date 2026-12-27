@@ -34,9 +34,14 @@ nnoremap [LSP]a :LspCodeAction<CR>
 nnoremap [LSP]d :LspDocumentDiagnostics<CR>
 
 
-" Memo
-noremap [Memo] <Nop>
-nmap <Leader>m [Memo]
+" Pist
+noremap [Pist-Memo] <Nop>
+nmap <Leader>m [Pist-Memo]
 
-nnoremap [Memo]c :CreateMemo<CR>
-nnoremap [Memo]o :OpenMemo<CR>
+nnoremap [Pist-Memo]c :CreateMemo<CR>
+nnoremap [Pist-Memo]o :OpenMemo<CR>
+
+noremap [Pist-Todo] <Nop>
+nmap <Leader>d [Pist-Todo]
+nnoremap [Pist-Todo]o :OpenToDo<CR>
+nnoremap [Pist-Todo]t :ToggleCheckBox<CR>
