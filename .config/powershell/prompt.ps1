@@ -1,9 +1,10 @@
 function prompt {
     $majarVer = $PSVersionTable.PSVersion.Major.ToString()
     $minorVer = $PSVersionTable.PSVersion.Minor.ToString()
-    $version = $majarVer + "." + $minorVer
-    $prompt = "PS$version" + `
-        $executionContext.SessionState.Path.CurrentLocation + `
-        "$('>' * ($nestedPromptLevel + 1))"
-    Write-Output $prompt
+    $psVersion = "PS$($majarVer + "." + "$minorVer")"
+    $first = "$PSVersion $($executionContext.SessionState.Path.CurrentLocation)"
+    Write-Host $first -ForegroundColor green
+
+    $next = "$('>' * ($nestedPromptLevel + 1)) "
+    Write-Output "$next"
 }
