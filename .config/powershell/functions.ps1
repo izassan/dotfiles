@@ -23,8 +23,8 @@ function New-EmptyFile(){
 }
 
 function Switch-GitBranch(){
-    if(-Not(Get-Command -ea SilentlyContinue fzf)){
-        Write-Host "not found fzf command."
+    if(-Not(Get-Command -ea SilentlyContinue git)){
+        Write-Host "not found git command."
         return
     }
     if(-Not(Get-Command -ea SilentlyContinue fzf)){
