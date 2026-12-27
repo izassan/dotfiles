@@ -1,15 +1,18 @@
 [ -r ~/.config/zsh/zshrc_local_before.zsh ] && source ~/.config/zsh/zshrc_local_before.zsh
 
-source $XDG_CONFIG_HOME/zsh/functions.zsh
+
 source $XDG_CONFIG_HOME/zsh/zplug.zsh
+source $XDG_CONFIG_HOME/zsh/functions.zsh
+source $XDG_CONFIG_HOME/zsh/prompt.zsh
+
+
+autoload -Uz colors && colors
+autoload -Uz add-zsh-hook
+
 
 bindkey -v
-
-zle -N change_repository change_repository
 bindkey '^g' change_repository
 
-autoload -U colors; colors
-autoload -Uz add-zsh-hook
 
 setopt auto_cd
 setopt auto_pushd
@@ -22,10 +25,4 @@ setopt hist_ignore_all_dups
 setopt inc_append_history
 setopt extended_history
 
-# Configuration prompt
-PROMPT="%n@%m %1~ %# >"
-
-# configuration alias with maskcmd
-source $XDG_CONFIG_HOME/zsh/alias.zsh
-
-[ -r ~/.config/zsh/zshrc_local_after.zsh ] && source ~/.config/zsh/zshrc_local_after.zsh
+[ -r ~/.config/zsh/zshrc_local_after.zsh ] && source ~/.config/zsh/zshrc_local_after.zsh || true
