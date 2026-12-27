@@ -3,6 +3,7 @@
 
 source $XDG_CONFIG_HOME/zsh/zplug.zsh
 source $XDG_CONFIG_HOME/zsh/functions.zsh
+source $XDG_CONFIG_HOME/zsh/alias.zsh
 source $XDG_CONFIG_HOME/zsh/prompt.zsh
 
 
